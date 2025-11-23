@@ -1,0 +1,35 @@
+#include "Input.h"
+#include <GLFW/glfw3.h>
+
+namespace MyEngine {
+
+    GLFWwindow* Input::s_Window = nullptr;
+
+    void Input::Init(void* window) {
+        s_Window = (GLFWwindow*)window;
+    }
+
+    bool Input::IsKeyPressed(int keycode) {
+        auto state = glfwGetKey(s_Window, keycode);
+        return state == GLFW_PRESS || state == GLFW_REPEAT;
+    }
+
+    bool Input::IsMouseButtonPressed(int button) {
+        auto state = glfwGetMouseButton(s_Window, button);
+        return state == GLFW_PRESS;
+    }
+
+    glm::vec2 Input::GetMousePosition() {
+        double xpos, ypos;
+        glfwGetCursorPos(s_Window, &xpos, &ypos);
+        return { (float)xpos, (float)ypos };
+    }
+
+    float Input::GetMouseX() {
+        return GetMousePosition().x;
+    }
+
+    float Input::GetMouseY() {
+        return GetMousePosition().y;
+    }
+}
